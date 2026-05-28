@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: eco-track-deployment
+  namespace: sdg
+  labels:
+    app: eco-track
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: eco-track
+  template:
+    metadata:
+      labels:
+        app: eco-track
+    spec:
+      containers:
+        - name: eco-track
+          image: eco-track:1.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 3000
+          envFrom:
+            - configMapRef:
+                name: eco-track-config
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "500m"
+              memory: "256Mi"
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 3000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 3000
+            initialDelaySeconds: 15
+            periodSeconds: 20

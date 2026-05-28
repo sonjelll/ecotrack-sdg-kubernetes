@@ -1,0 +1,11 @@
+{
+  "name": "eco-track-sdg-k8s",
+  "version": "1.0.0",
+  "description": "Aplikasi SDGs untuk demo Kubernetes HPA, Service, Ingress, dan ConfigMap.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "author": "Mahasiswa Komputasi Awan",
+  "license": "MIT"
+}

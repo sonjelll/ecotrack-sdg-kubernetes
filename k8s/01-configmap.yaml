@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: eco-track-config
+  namespace: sdg
+data:
+  APP_TITLE: "EcoTrack SDG"
+  SDG_GOAL: "SDG 7 - Energi Bersih dan Terjangkau"
+  TARGET_CO2: "1200"
+  CAMPUS_NAME: "Kampus Hijau"
